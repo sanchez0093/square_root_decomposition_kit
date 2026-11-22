@@ -42,3 +42,10 @@ error. This is the only answer that composes correctly with the aggregate, but
 it means `SqrtDecomposition([], combine, identity).range_query(0, 0)` returns
 the identity the caller supplied. Choose an identity that makes sense for your
 operation: `0` for sums, `math.inf` for `min`, `""` for string concatenation.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
